@@ -1,15 +1,251 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>JS Internal Example</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arun Ventures India — GeM Seller Training & Web Design</title>
+  <meta name="description" content="Arun Ventures India — GeM seller training, GeM registration help, and professional website design." />
+  <style>
+    /* ---------- Basic reset ---------- */
+    :root{
+      --brand:#0b6efd;
+      --dark:#0f1724;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:linear-gradient(180deg,#f7fbff 0%, #f3f6fb 100%); color:var(--dark); -webkit-font-smoothing:antialiased}
+    a{color:var(--brand); text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo svg{width:44px;height:44px}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{padding:8px 12px;border-radius:8px;font-weight:600}
+    nav a.cta{background:var(--brand);color:#fff}
+
+    /* ---------- Hero ---------- */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin:32px 0}
+    .hero .eyebrow{color:var(--muted);font-weight:700;font-size:13px;margin-bottom:10px}
+    .hero h1{font-size:30px;line-height:1.05;margin-bottom:12px}
+    .hero p.lead{color:var(--muted);margin-bottom:18px}
+    .cta-row{display:flex;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;font-weight:700;border:1px solid transparent;cursor:pointer}
+    .btn.primary{background:var(--brand);color:#fff}
+    .btn.ghost{background:transparent;border-color:rgba(15,23,36,0.06)}
+    .hero-card{background:linear-gradient(180deg,#fff,#fbfdff);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(11,102,253,0.08);}
+
+    /* ---------- Services ---------- */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 14px rgba(18,22,30,0.04)}
+    .card h3{margin-bottom:8px}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* ---------- Pricing & Testimonials ---------- */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0;align-items:start}
+    .pricing .price{font-size:28px;font-weight:800;color:var(--brand);margin:8px 0}
+    .testimonial{background:linear-gradient(180deg,#f9fbff,#ffffff);padding:16px;border-radius:10px}
+
+    /* ---------- Contact ---------- */
+    form{display:grid;gap:10px}
+    input,textarea,select{padding:10px;border-radius:8px;border:1px solid #e6e9ef;font-size:14px}
+    textarea{min-height:120px;resize:vertical}
+
+    footer{margin-top:36px;padding:24px 0;border-top:1px dashed rgba(15,23,36,0.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;color:var(--muted)}
+    .socials{display:flex;gap:10px}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .two-col{grid-template-columns:1fr}
+      nav{display:none}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass);font-weight:700;font-size:13px}
+  </style>
 </head>
 <body>
-  <h2>Click the button below</h2>
-  <button onclick="showMessage()">Click Me</button>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <!-- Simple brand mark -->
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <rect width="64" height="64" rx="12" fill="#0b6efd"/>
+          <path d="M16 40 L28 24 L38 44 L48 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div style="font-weight:800">Arun Ventures India</div>
+          <div class="small">GeM Seller Training • Web Design</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact" class="cta">Get Started</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div>
+        <div class="eyebrow">Trusted GeM Guidance for Indian Small Businesses</div>
+        <h1 id="hero-heading">Sell to Government & grow your business — we make GeM simple.</h1>
+        <p class="lead">Arun Ventures India helps small traders, MSMEs and startups register on GeM, create winning listings and build websites that convert. Join our live training or get 1:1 setup help.</p>
+
+        <div class="cta-row">
+          <a class="btn primary" href="#contact" title="Start now">Book a Free Call</a>
+          <a class="btn ghost" href="#pricing" title="See pricing">See Plans</a>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+          <div class="pill">Live Workshops</div>
+          <div class="pill">1:1 Support</div>
+          <div class="pill">Certificates</div>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-hidden="false">
+        <strong>Quick Start — GeM Registration</strong>
+        <p class="small">We register your business, set up the catalogue, and prepare sample bids. Perfect for beginners.</p>
+
+        <ul style="margin-top:12px;color:var(--muted);list-style:none;padding-left:0">
+          <li>✓ Business registration guidance</li>
+          <li>✓ Product listing templates</li>
+          <li>✓ Demo bids & submission checklist</li>
+        </ul>
+
+        <div style="margin-top:14px;display:flex;gap:10px">
+          <a class="btn primary" href="#contact">Start Registration</a>
+          <a class="btn ghost" href="#testimonials">Success Stories</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" aria-labelledby="services-heading">
+      <h2 id="services-heading" style="margin-bottom:12px">Our Services</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>GeM Seller Training</h3>
+          <p class="small">Live sessions + recordings to learn registration, catalogue creation, and bidding for orders on GeM.</p>
+          <p style="margin-top:12px;font-weight:800">From ₹4,999</p>
+        </div>
+
+        <div class="card">
+          <h3>GeM Registration & Listing</h3>
+          <p class="small">We handle the whole registration process and create product listings that meet GeM standards.</p>
+          <p style="margin-top:12px;font-weight:800">Custom quote</p>
+        </div>
+
+        <div class="card">
+          <h3>Website Design & SEO</h3>
+          <p class="small">Modern responsive websites for sellers who want to show catalogues, accept enquiries, and rank locally.</p>
+          <p style="margin-top:12px;font-weight:800">From ₹6,499</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING + TESTIMONIALS -->
+    <section style="margin-top:8px">
+      <div class="two-col">
+        <div class="card pricing">
+          <h3>Popular Plan</h3>
+          <div class="price">₹4,999</div>
+          <div class="small">One-time — GeM Seller Mastery (recordings + 2 live sessions)</div>
+          <ul style="margin-top:10px;color:var(--muted)">
+            <li>• Step-by-step registration guide</li>
+            <li>• Product listing templates</li>
+            <li>• 30 days WhatsApp support</li>
+          </ul>
+          <div style="margin-top:14px">
+            <a class="btn primary" href="#contact">Buy Now</a>
+            <a class="btn ghost" href="#contact">Get Custom Quote</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 id="testimonials" style="margin-bottom:8px">Testimonials</h3>
+          <div class="testimonial card">
+            <p style="font-weight:700">"We started winning small government orders after Arun's training. Clear steps and real examples."</p>
+            <div class="small" style="margin-top:8px">— Ramesh, MSME Seller</div>
+          </div>
+
+          <div class="testimonial card" style="margin-top:12px">
+            <p style="font-weight:700">"They built our product catalog and did the GeM registration — very professional."</p>
+            <div class="small" style="margin-top:8px">— Priya, Textile Seller</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:18px">
+      <div class="card" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Get in touch</h2>
+        <p class="small">Tell us about your business and we will suggest the best package.</p>
+
+        <!-- NOTE: this form uses mailto for simplicity. Replace action with server endpoint if available. -->
+        <form onsubmit="handleSubmit(event)">
+          <label class="small">Full name
+            <input type="text" id="name" required placeholder="Your name" />
+          </label>
+
+          <label class="small">Email
+            <input type="email" id="email" required placeholder="name@example.com" />
+          </label>
+
+          <label class="small">Service interested in
+            <select id="service">
+              <option>GeM Seller Training</option>
+              <option>GeM Registration</option>
+              <option>Website Design</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label class="small">Message
+            <textarea id="message" placeholder="Tell us about your product, timeline, budget..."></textarea>
+          </label>
+
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px">
+            <button class="btn primary" type="submit">Send Message</button>
+            <a class="btn ghost" href="tel:+91-9000000000">Call: +91 90000 00000</a>
+          </div>
+
+          <p id="form-note" class="small muted" style="margin-top:8px">Or email: <strong>contact@arunventures.in</strong></p>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="muted">© <strong>Arun Ventures India</strong> — GeM seller training & web services</div>
+      <div class="socials">
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="YouTube">YouTube</a>
+        <a href="#" aria-label="WhatsApp">WhatsApp</a>
+      </div>
+    </footer>
+  </div>
 
   <script>
-    function showMessage() {
-      alert("Hello Arun! This message is from JavaScript inside the HTML page.");
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email) return alert('Please fill name and email.');
+
+      // Simple mailto fallback for static hosting
+      const subject = encodeURIComponent('Contact from Arun Ventures India — ' + service);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nService: ' + service + '\n\nMessage:\n' + message);
+      window.location.href = `mailto:contact@arunventures.in?subject=${subject}&body=${body}`;
     }
   </script>
 </body>
