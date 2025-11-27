@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arun Ventures Learning Portal — GeM Seller Masterclass</title>
+  <style>
+    body{background:#050505;color:#e6e6e6;font-family:Inter,system-ui,Arial;margin:0}
+    .wrap{max-width:980px;margin:28px auto;padding:20px}
+    .card{background:#0b0b0b;border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03)}
+    h1{color:#f7e8b3;margin:0 0 8px 0}
+    .muted{color:#bdbdbd}
+    .passbox{display:flex;gap:10px;margin-top:12px}
+    input[type="password"]{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:#0a0a0a;color:#fff}
+    button{padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,#d4af37,#b8872a);color:#070707;font-weight:800}
+    .lessons{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .lesson{background:#111;padding:12px;border-radius:10px}
+    iframe{width:100%;height:240px;border:0;border-radius:8px}
+    .hidden{display:none}
+    @media(max-width:780px){iframe{height:200px}; .lessons{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="before">
+      <h1>Arun Ventures Learning Portal</h1>
+      <div class="muted">Enter the course password you received after payment</div>
+
+      <div class="passbox">
+        <input id="pw" type="password" placeholder="Enter password" />
+        <button id="unlock">Unlock</button>
+      </div>
+
+      <div class="muted" style="margin-top:10px">If you haven't received the password, send payment screenshot to WhatsApp: +91 XXXXXXXXXX</div>
+    </div>
+
+    <div id="after" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <h1>GeM Seller Masterclass</h1>
+          <div class="muted">Welcome — Start learning below</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:700;color:#d4af37">Lifetime Access</div>
+          <div class="muted">Arun Ventures India</div>
+        </div>
+      </div>
+
+      <div class="lessons" style="margin-top:18px">
+        <!-- Replace VIDEO_ID_x with your public/unlisted YouTube or Vimeo IDs -->
+        <div class="lesson">
+          <div style="font-weight:800;margin-bottom:8px">Lesson 1 — Introduction to GeM</div>
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" allowfullscreen></iframe>
+        </div>
+
+        <div class="lesson">
+          <div style="font-weight:800;margin-bottom:8px">Lesson 2 — Registration & Verification</div>
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" allowfullscreen></iframe>
+        </div>
+
+        <div class="lesson">
+          <div style="font-weight:800;margin-bottom:8px">Lesson 3 — Listing Products</div>
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_3" allowfullscreen></iframe>
+        </div>
+
+        <div class="lesson">
+          <div style="font-weight:800;margin-bottom:8px">Lesson 4 — Managing Orders & Docs</div>
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_4" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ===============================
+    // CHANGE THIS to the password you will give to paid users:
+    // Example: const COURSE_PASSWORD = "gem12345";
+    // Make it strong and share manually with buyers.
+    // ===============================
+    const COURSE_PASSWORD = "gem123";
+
+    const unlockBtn = document.getElementById('unlock');
+    const pwInput = document.getElementById('pw');
+    const before = document.getElementById('before');
+    const after = document.getElementById('after');
+
+    function unlock(){
+      const val = pwInput.value.trim();
+      if(!val){ alert('Enter the password you received.'); return; }
+      if(val === COURSE_PASSWORD){
+        // show course
+        before.classList.add('hidden');
+        after.classList.remove('hidden');
+        // optional: clear field
+        pwInput.value = '';
+      } else {
+        alert('Incorrect password. Please check the password we sent or contact support.');
+      }
+    }
+
+    unlockBtn.addEventListener('click', unlock);
+    pwInput.addEventListener('keydown', function(e){ if(e.key === 'Enter') unlock(); });
+  </script>
+</body>
+</html>
